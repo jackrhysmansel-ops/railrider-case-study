@@ -1,0 +1,217 @@
+{
+  "_meta": {
+    "last_updated": "2026-06-29",
+    "primary_source": "https://tfl.gov.uk/modes/cycling/cycles-on-public-transport",
+    "notes": "Official fields are taken verbatim/paraphrased from TfL's published policy. unofficial_likelihood fields are estimates derived from a small sample of public forum/community accounts (CycleChat, MoneySavingExpert, London Assembly Q&A), NOT from any official enforcement statistics. Treat as a rough, low-confidence signal, not a guarantee."
+  },
+  "scope": "This dataset is built around ordinary NON-FOLDING bicycles, because that's the only category where the answer genuinely varies by line, time, and station. Folding bikes (always a flat 'yes') and non-folding e-bikes (always a flat 'no' since March 2025) are simple, low-value lookups and are deliberately deprioritized — kept below as a one-line footnote only, not modelled per-line like the main 'lines' array.",
+  "deprioritized_quick_reference": {
+    "folded_cycles": "Always allowed, anywhere, anytime, on every TfL rail mode (Tube, Overground, Elizabeth line, DLR) and the cable car. Bus drivers may refuse if too busy. No line/time logic needed — treat as a static 'yes' in the app.",
+    "non_folding_ebikes": "Always banned network-wide (Tube, Overground, Elizabeth line, DLR) at all times since 31 March 2025, including converted bikes. Fine up to £1,000 if prosecuted. No line/time logic needed — treat as a static 'no' in the app.",
+    "folding_ebikes": "Exempt from the e-bike ban — treated the same as a regular folded bike (static 'yes')."
+  },
+  "general_rules": {
+    "buses_and_trams": "Non-folded cycles are never allowed.",
+    "enforcement_mechanism": "There is no automatic or electronic check at ticket gates. Enforcement depends entirely on whether a member of staff sees the bike and chooses to act — at the gateline, on the platform, or from a member of staff/guard at the train. There is no physical barrier that stops a full-size bike passing through a wide gate.",
+    "formal_penalty_for_ordinary_non_folding_bikes": "Not a fixed penalty fare. It is a TfL byelaw matter — in practice staff almost always just ask you to leave the station/get off rather than issue a fine; a few sources note prosecution is technically possible but rare for non-electric, non-folding bikes."
+  },
+  "lines": [
+    {
+      "mode": "Tube",
+      "line": "Bakerloo",
+      "official_status": "conditional",
+      "permitted_segment": "Between Queen's Park and Harrow & Wealdstone only (above-ground section)",
+      "banned_segment": "Central tunnel section (Queen's Park to Elephant & Castle) — not allowed at any time",
+      "peak_restriction": "Even on the permitted segment, not allowed Mon-Fri 07:30-09:30 and 16:00-19:00",
+      "weekend_bank_holiday": "Allowed anytime on the permitted segment",
+      "unofficial_likelihood_pct": {
+        "permitted_segment_off_peak_or_weekend": 99,
+        "permitted_segment_during_restricted_hours": 25,
+        "banned_central_tunnel_section_any_time": 15
+      },
+      "confidence": "low — based on general deep-tube anecdotes, not Bakerloo-specific reports"
+    },
+    {
+      "mode": "Tube",
+      "line": "Central",
+      "official_status": "conditional",
+      "permitted_segment": "Leyton–Epping and Leyton–Newbury Park (via Hainault); White City–Ealing Broadway and White City–West Ruislip",
+      "banned_segment": "Central tunnel section through the West End/City — not allowed at any time",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00 even on permitted segments",
+      "weekend_bank_holiday": "Allowed anytime on the permitted segments",
+      "unofficial_likelihood_pct": {
+        "permitted_segment_off_peak_or_weekend": 99,
+        "permitted_segment_during_restricted_hours": 25,
+        "banned_central_tunnel_section_any_time": 15
+      },
+      "confidence": "low"
+    },
+    {
+      "mode": "Tube",
+      "line": "Circle",
+      "official_status": "allowed",
+      "permitted_segment": "Anywhere on the line (sub-surface, larger trains)",
+      "banned_segment": "None",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00",
+      "weekend_bank_holiday": "Allowed anytime",
+      "unofficial_likelihood_pct": {
+        "permitted_hours": 99,
+        "during_restricted_hours": 35
+      },
+      "confidence": "medium — several CycleChat/forum accounts of riding sub-surface lines off-peak without issue; fewer accounts of peak attempts"
+    },
+    {
+      "mode": "Tube",
+      "line": "District",
+      "official_status": "allowed",
+      "permitted_segment": "Anywhere on the line",
+      "banned_segment": "None",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00",
+      "weekend_bank_holiday": "Allowed anytime",
+      "unofficial_likelihood_pct": {
+        "permitted_hours": 99,
+        "during_restricted_hours": 35
+      },
+      "confidence": "medium — forum report of a Wimbledon–Barking trip off-peak, no issue"
+    },
+    {
+      "mode": "Tube",
+      "line": "Hammersmith & City",
+      "official_status": "allowed",
+      "permitted_segment": "Anywhere on the line",
+      "banned_segment": "None",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00",
+      "weekend_bank_holiday": "Allowed anytime",
+      "unofficial_likelihood_pct": {
+        "permitted_hours": 99,
+        "during_restricted_hours": 35
+      },
+      "confidence": "low — inferred from sub-surface line pattern, no line-specific reports found"
+    },
+    {
+      "mode": "Tube",
+      "line": "Jubilee",
+      "official_status": "conditional",
+      "permitted_segment": "Stratford–Canning Town; Finchley Road–Stanmore",
+      "banned_segment": "Central tunnel section (Stanmore branch tunnel through to Canning Town) — not allowed at any time",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00 even on permitted segments",
+      "weekend_bank_holiday": "Allowed anytime on the permitted segments",
+      "unofficial_likelihood_pct": {
+        "permitted_segment_off_peak_or_weekend": 99,
+        "permitted_segment_during_restricted_hours": 25,
+        "banned_central_tunnel_section_any_time": 15
+      },
+      "confidence": "low"
+    },
+    {
+      "mode": "Tube",
+      "line": "Metropolitan",
+      "official_status": "allowed",
+      "permitted_segment": "Anywhere on the line",
+      "banned_segment": "None",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00",
+      "weekend_bank_holiday": "Allowed anytime",
+      "unofficial_likelihood_pct": {
+        "permitted_hours": 99,
+        "during_restricted_hours": 35
+      },
+      "confidence": "medium — forum reports describe Met line as the most tolerated full-size-bike line (articulated S-stock has standing space), evening trips with no issue"
+    },
+    {
+      "mode": "Tube",
+      "line": "Northern",
+      "official_status": "conditional",
+      "permitted_segment": "Golders Green–Hendon Central; Colindale–Edgware; East Finchley/Mill Hill East–High Barnet",
+      "banned_segment": "Central tunnel section (Bank/Charing Cross branches through the City/West End) — not allowed at any time",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00 even on permitted segments",
+      "weekend_bank_holiday": "Allowed anytime on the permitted segments",
+      "unofficial_likelihood_pct": {
+        "permitted_segment_off_peak_or_weekend": 99,
+        "permitted_segment_during_restricted_hours": 25,
+        "banned_central_tunnel_section_any_time": 15
+      },
+      "confidence": "low"
+    },
+    {
+      "mode": "Tube",
+      "line": "Piccadilly",
+      "official_status": "conditional",
+      "permitted_segment": "Oakwood–Cockfosters; Barons Court–Uxbridge, and Acton Town–Hounslow West (TfL: \"Between Barons Court, Hounslow West and Uxbridge\")",
+      "banned_segment": "Central tunnel section through the West End/City — not allowed at any time",
+      "peak_restriction": "Not allowed Mon-Fri 07:30-09:30 and 16:00-19:00 even on permitted segments",
+      "weekend_bank_holiday": "Allowed anytime on the permitted segments",
+      "unofficial_likelihood_pct": {
+        "permitted_segment_off_peak_or_weekend": 99,
+        "permitted_segment_during_restricted_hours": 25,
+        "banned_central_tunnel_section_any_time": 15
+      },
+      "confidence": "low-medium — one forum account of an uneventful ride on the above-ground Uxbridge-branch section. Boundary matches TfL: Barons Court to Acton Town, then both the Uxbridge branch and the Heathrow branch as far as Hounslow West."
+    },
+    {
+      "mode": "Tube",
+      "line": "Victoria",
+      "official_status": "not_allowed",
+      "permitted_segment": "None — entire line is deep tunnel, no permitted section at any time",
+      "banned_segment": "Whole line",
+      "peak_restriction": "N/A — banned at all times, all days",
+      "weekend_bank_holiday": "Still banned",
+      "unofficial_likelihood_pct": {
+        "any_time_any_station": 15
+      },
+      "confidence": "medium — direct anecdote: cyclist with an MTB was stopped and refused entry at Highbury & Islington on the Victoria line on a weekday afternoon"
+    },
+    {
+      "mode": "Tube",
+      "line": "Waterloo & City",
+      "official_status": "not_allowed",
+      "permitted_segment": "None — entire line is deep tunnel, no permitted section at any time",
+      "banned_segment": "Whole line",
+      "peak_restriction": "N/A — banned at all times",
+      "weekend_bank_holiday": "Closed weekends/most of the day outside weekday commuter hours; bikes still banned when it runs",
+      "unofficial_likelihood_pct": {
+        "any_time_any_station": 10
+      },
+      "confidence": "very low — no direct forum reports found for this line specifically; estimate inferred from deep-tube pattern and the fact it is almost exclusively used by peak commuters, leaving little realistic opportunity"
+    },
+    {
+      "mode": "Elizabeth line",
+      "line": "Elizabeth line (all branches)",
+      "official_status": "conditional",
+      "permitted_segment": "Complex, direction- and time-specific exceptions — see official rule",
+      "official_rule": "Mon-Fri: allowed on trains arriving Liverpool St from Shenfield before 07:30/after 09:30; leaving Liverpool St towards Shenfield before 16:00/after 19:00; arriving Paddington from the west before 07:30/after 09:30; leaving Paddington westbound before 16:00/after 19:00; between Paddington and Abbey Wood before 07:30, 09:30-16:00, after 19:00. Weekends/bank holidays: anytime.",
+      "interchange_restriction": "Cannot change to the Tube with a non-folded cycle at Tottenham Court Road (Central/Northern), Bond Street (Jubilee), Paddington (Bakerloo), Liverpool Street (Central/Northern), or Stratford (Central).",
+      "unofficial_likelihood_pct": {
+        "permitted_direction_and_window": 95,
+        "wrong_direction_or_peak_window": 20,
+        "attempting_banned_tube_interchange": 10
+      },
+      "confidence": "low — newest line, fewest forum anecdotes found; estimate is mostly inferred from general Tube/Overground enforcement patterns"
+    },
+    {
+      "mode": "Overground",
+      "line": "London Overground (all lines)",
+      "official_status": "conditional",
+      "permitted_segment": "All Overground lines",
+      "official_rule": "Allowed Mon-Fri before 07:30, 09:30-16:00, after 19:00. Allowed anytime weekends/bank holidays. Exception: allowed against the peak flow on trains leaving Liverpool Street towards Chingford/Enfield Town/Cheshunt 07:30-09:30, and arriving at Liverpool Street from those branches 16:00-19:00.",
+      "unofficial_likelihood_pct": {
+        "permitted_hours": 98,
+        "during_restricted_hours": 45
+      },
+      "confidence": "medium-high — multiple consistent forum accounts describe the Overground as the most relaxed/tolerated mode for full-size bikes, including off-peak trips with bikes propped against end-of-carriage panels with no staff issue; one account was successfully directed onto the Overground specifically as the easier alternative to the Tube"
+    },
+    {
+      "mode": "DLR",
+      "line": "Docklands Light Railway (all branches)",
+      "official_status": "conditional",
+      "permitted_segment": "All DLR branches except the section to/from Bank",
+      "official_rule": "Allowed Mon-Fri before 07:30, 09:30-16:00, after 19:00. Allowed anytime weekends/bank holidays.",
+      "bank_station_exception": "Only folded cycles are permitted on services to/from Bank station, at any time — non-folded cycles are not permitted there under any circumstances.",
+      "unofficial_likelihood_pct": {
+        "permitted_hours_non_bank_branches": 97,
+        "during_restricted_hours_non_bank_branches": 40,
+        "bank_branch_any_time": 5
+      },
+      "confidence": "medium — Bank restriction is well-documented officially and in forums (driven by the long, narrow escalator interchange at Bank, not just a rule on paper), so non-compliance there is both harder and more likely to be stopped"
+    }
+  ]
+}
